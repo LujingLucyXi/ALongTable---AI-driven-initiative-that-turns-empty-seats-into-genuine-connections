@@ -258,3 +258,5 @@ body{background:var(--paper);color:var(--ink)}
 .chair-ribbon{aspect-ratio:1.5/1}
 .chair-ribbon .long-table{left:19%;top:30%;width:62%;height:40%;border-radius:32px}
 @media(max-width:620px){.chair-ribbon{aspect-ratio:1.5/1}.chair-ribbon .long-table{left:19%;top:30%;width:62%;height:40%;border-radius:26px}}
+
+.chair-grid-demo .ribbon-seat svg path{animation-delay:calc(1.2s + var(--i)*.24s)}
