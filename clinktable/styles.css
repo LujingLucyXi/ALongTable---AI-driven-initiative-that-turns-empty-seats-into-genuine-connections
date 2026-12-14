@@ -254,3 +254,7 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:850px){.hero-visual.chair-grid-demo{width:min(100%,420px)}}
 @media(max-width:620px){.hero-visual.chair-grid-demo{width:min(100%,360px);padding:0;gap:5px}.chair-ribbon{aspect-ratio:1.18/1}.chair-ribbon .long-table{border-radius:26px}.hero-visual.chair-grid-demo .visual-caption{padding-top:5px}}
 @media(prefers-reduced-motion:reduce){.chair-grid-demo .ribbon-seat svg path{animation-name:seat-fill-reduced;animation-duration:10s}}
+
+.chair-ribbon{aspect-ratio:1.5/1}
+.chair-ribbon .long-table{left:19%;top:30%;width:62%;height:40%;border-radius:32px}
+@media(max-width:620px){.chair-ribbon{aspect-ratio:1.5/1}.chair-ribbon .long-table{left:19%;top:30%;width:62%;height:40%;border-radius:26px}}
