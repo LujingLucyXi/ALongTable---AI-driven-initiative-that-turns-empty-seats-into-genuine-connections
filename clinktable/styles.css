@@ -236,3 +236,6 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:850px){.hero-visual.chair-grid-demo{width:min(100%,420px)}.chair-grid.long-table-layout{grid-template-columns:28px repeat(6,minmax(0,1fr)) 28px;grid-template-rows:44px 92px 44px;gap:7px 3px}.chair-grid.long-table-layout .chair-seat{max-width:42px}}
 @media(max-width:620px){.hero-visual.chair-grid-demo{width:min(100%,360px);aspect-ratio:1.08/1;padding:24px 18px;gap:15px}.chair-grid.long-table-layout{grid-template-columns:23px repeat(6,minmax(0,1fr)) 23px;grid-template-rows:38px 78px 38px;gap:5px 2px}.chair-grid.long-table-layout .chair-seat{max-width:35px}.chair-grid.long-table-layout .seat-end{max-width:29px}.long-table{border-radius:19px}.long-table span{font-size:7px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.chair-grid.long-table-layout .chair-seat svg path{animation-name:seat-fill-reduced;animation-duration:8s}}
+
+@keyframes seat-fill{0%,5%{fill:transparent;stroke:rgba(163,173,189,.58)}13%,100%{fill:var(--seat-color);stroke:var(--seat-color)}}
+@keyframes seat-fill-reduced{0%,5%{fill:transparent;stroke:rgba(163,173,189,.58)}18%,100%{fill:var(--seat-color);stroke:var(--seat-color)}}
