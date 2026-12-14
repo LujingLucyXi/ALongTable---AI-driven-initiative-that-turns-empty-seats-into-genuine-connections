@@ -1,13 +1,21 @@
-# clinktable.glomere.tech prototype
+# ClinkTable website
 
-Bilingual restaurant-table booking prototype with interest onboarding, recommended tables, prepaid menu customization, and host-created gatherings.
+The public marketing site is served from this directory.
 
-## Included flows
+- `/` — Seattle pilot landing page
+- `/app/` — existing guest booking prototype
+- `/partner/` — restaurant partner dashboard
+- `/flows.html` — hosted table and product previews
+- `/venues.html` — restaurant partner overview
+- `/pilot-brief.html` — printable pilot discussion sheet
 
-- Choose multiple themes to personalize tables-to-join recommendations.
-- Browse seeded, already-populated tables across all themes, with occupied chairs, open seats, and live seat counts.
-- Join a recommended table through the prepaid menu, course selection, dish pickers, seat selection, and checkout.
-- Create a restaurant table at least 48 hours before its start time. A host completes the prepaid menu and seat flow before the table is published.
-- At 24 hours before the gathering, the prototype marks a table as cancelled if it is below its minimum guest count; otherwise it locks the table.
+## Waitlist setup
 
-Table data is held in the widget bridge when available, with in-memory state otherwise. The timer checks every minute while the widget is open and recalculates when persistent bridge state loads. A production deployment would need a server-side scheduled job for reliable cancellation while the client is closed.
+The landing page is a static site with a Vercel function for interest signups. To enable signups:
+
+1. Apply the SQL migrations in `supabase/migrations/` in filename order.
+2. Configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `APP_ORIGIN` in Vercel project settings.
+3. Keep the service role key server-side. Do not place it in browser code.
+4. Deploy and confirm the form reports a successful signup.
+
+Until those steps are complete, the waitlist endpoint returns a setup message. The product previews use sample data and do not create real reservations or payments.
