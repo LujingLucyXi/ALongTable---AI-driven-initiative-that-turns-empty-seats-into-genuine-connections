@@ -261,9 +261,12 @@ body{background:var(--paper);color:var(--ink)}
 
 .chair-grid-demo .ribbon-seat svg path{animation-delay:calc(1.2s + var(--i)*.24s)}
 
-/* Round table ribbon: even chair spacing and a soft, continuous fill loop. */
-.chair-ribbon{aspect-ratio:1/1}
-.chair-ribbon .long-table{left:22%;top:22%;width:56%;height:56%;border-radius:50%;background:#0d1118}
-.chair-grid-demo .ribbon-seat svg path{animation:ribbon-seat-fill 10.8s cubic-bezier(.45,0,.2,1) infinite both;animation-delay:calc(1.2s + var(--i)*.18s)}
-@keyframes ribbon-seat-fill{0%,8%{fill:transparent;stroke:rgba(163,173,189,.62)}12%{fill:var(--seat-color);stroke:var(--seat-color)}72%{fill:var(--seat-color);stroke:var(--seat-color)}82%,100%{fill:transparent;stroke:rgba(163,173,189,.62)}}
-@media(prefers-reduced-motion:reduce){.chair-grid-demo .ribbon-seat svg path{animation:none;fill:transparent;stroke:rgba(163,173,189,.62)}}
+/* Round chair burst: seats bloom from the center, then fill in a clockwise rhythm. */
+.chair-ribbon{aspect-ratio:1/1;overflow:visible}
+.chair-ribbon .long-table{display:none}
+.chair-grid-demo .chair-seat.ribbon-seat{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.08);animation:chair-burst 9.6s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i)*.035s);will-change:left,top,transform,opacity}
+.chair-grid-demo .ribbon-seat svg path{fill:transparent;stroke:rgba(163,173,189,.62);stroke-width:1.5;stroke-linejoin:round;animation:ribbon-seat-fill 9.6s ease-in-out infinite;animation-delay:calc(1.35s + var(--i)*.1s)}
+@keyframes chair-burst{0%,3%{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.08)}8%{opacity:1;transform:translate(-50%,-50%) scale(.58)}25%{left:var(--x);top:var(--y);opacity:1;transform:translate(-50%,-50%) scale(1.09)}31%,76%{left:var(--x);top:var(--y);opacity:1;transform:translate(-50%,-50%) scale(1)}88%,100%{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.08)}}
+@keyframes ribbon-seat-fill{0%,16%{fill:transparent;stroke:rgba(163,173,189,.62);filter:drop-shadow(0 0 0 transparent)}22%,72%{fill:var(--seat-color);stroke:var(--seat-color);filter:drop-shadow(0 0 4px var(--seat-color))}82%,100%{fill:transparent;stroke:rgba(163,173,189,.62);filter:drop-shadow(0 0 0 transparent)}}
+@media(max-width:620px){.chair-ribbon{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){.chair-grid-demo .chair-seat.ribbon-seat{left:var(--x);top:var(--y);opacity:1;transform:translate(-50%,-50%);animation:none}.chair-grid-demo .ribbon-seat svg path{animation:none;fill:transparent;stroke:rgba(163,173,189,.62);filter:none}}
