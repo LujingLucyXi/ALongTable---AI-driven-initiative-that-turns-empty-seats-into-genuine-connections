@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030407" />
+    <meta name="description" content="Preview the ClinkTable guest and restaurant partner flows." />
+    <title>Try the ClinkTable flow</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="flows.css" />
+  </head>
+  <body class="flows-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="ClinkTable home"><img class="brand-logo" src="assets/alongtable-logo.svg" alt="" /> ClinkTable</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#join">Join the club</a>
+        <a class="nav-cta" href="index.html">Back to home <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="flow-main">
+      <section class="flow-intro">
+        <p class="eyebrow"><span class="dot"></span> A product preview · sample venues and prices</p>
+        <h1>One table.<br /><em>Four ways in.</em></h1>
+        <p>Start a table, find a seat, partner as a restaurant, or create around the food you love.</p>
+      </section>
+
+      <div class="flow-tabs" role="tablist" aria-label="Choose a ClinkTable flow">
+        <button class="flow-tab is-active" id="maker-tab" type="button" role="tab" aria-selected="true" aria-controls="maker-flow">Start a table</button>
+        <button class="flow-tab" id="guest-tab" type="button" role="tab" aria-selected="false" aria-controls="guest-flow">Find a seat</button>
+        <button class="flow-tab" id="restaurant-tab" type="button" role="tab" aria-selected="false" aria-controls="restaurant-flow">For restaurants</button>
+        <button class="flow-tab" id="creator-tab" type="button" role="tab" aria-selected="false" aria-controls="creator-flow">Creator market</button>
+      </div>
+
+      <section class="flow-panel is-active" id="maker-flow" role="tabpanel" aria-labelledby="maker-tab">
+        <div class="flow-panel-heading"><div><p class="eyebrow">Table maker flow · preview</p><h2>Set a table in motion.</h2></div><p>Pick the place and the feeling. ClinkTable gives your guests a clear invitation to join.</p></div>
+        <div class="maker-layout">
+          <form id="maker-form" class="flow-card">
+            <div class="flow-step-heading"><h3>Choose the place</h3></div>
+            <label for="maker-restaurant">Restaurant</label>
+            <select id="maker-restaurant" name="restaurant">
+              <option>Juniper &amp; Rye</option>
+              <option>Casa Verde</option>
+              <option>Terra &amp; Tide</option>
+            </select>
+            <label for="maker-city">City</label>
+            <input id="maker-city" name="city" type="text" value="Seattle" autocomplete="address-level2" required />
+
+            <div class="field-pair">
+              <div><label for="maker-date">Date</label><input id="maker-date" name="date" type="date" required /></div>
+              <div><label for="maker-time">Start time</label><select id="maker-time" name="time"><option>5:30 PM</option><option selected>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option></select></div>
+            </div>
+
+            <div class="flow-step-heading course-heading"><h3>Give it a theme</h3></div>
+            <label for="maker-theme">What brings everyone together?</label>
+            <input id="maker-theme" name="theme" type="text" placeholder="A night of handmade pasta" maxlength="70" required />
+            <label for="maker-note">A note for your guests <span class="optional-label">Optional</span></label>
+            <textarea id="maker-note" name="note" rows="3" maxlength="180" placeholder="Tell people what to expect."></textarea>
+            <div class="flow-step-heading course-heading"><h3>Set the seats</h3></div>
+            <label for="maker-seats">Open seats</label>
+            <select id="maker-seats" name="seats"><option>2 seats</option><option selected>4 seats</option><option>6 seats</option><option>8 seats</option></select>
+            <button class="button button-dark flow-submit" type="submit">Preview my invitation <span>↗</span></button>
+            <p class="form-message" id="maker-message" aria-live="polite"></p>
+          </form>
+
+          <aside class="maker-preview order-card" aria-live="polite">
+            <p class="eyebrow">Your invitation · sample</p>
+            <span class="maker-preview-tag">A TABLE BY YOU</span>
+            <h3 id="maker-preview-theme">A night of good company</h3>
+            <p class="order-theme"><span id="maker-preview-restaurant">Juniper &amp; Rye</span> · <span id="maker-preview-city">Seattle</span></p>
+            <div class="order-rule"></div>
+            <div class="order-row"><span>When</span><strong id="maker-preview-when">Choose a date · 6:30 PM</strong></div>
+            <div class="order-row"><span>Seats to fill</span><strong id="maker-preview-seats">4 open seats</strong></div>
+            <p class="maker-preview-note" id="maker-preview-note">Your invitation will appear here. Add a note to help guests picture the night.</p>
+            <p class="order-foot">Preview only. Restaurant availability, invitations, and bookings are not connected yet.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="flow-panel" id="guest-flow" role="tabpanel" aria-labelledby="guest-tab" hidden>
+        <div class="flow-panel-heading"><div><p class="eyebrow">Guest flow</p><h2>Choose your meal.</h2></div><p>Table makers set the restaurant, time, and theme. Pick a table, then build your prepaid menu.</p></div>
+        <div class="guest-layout">
+          <form id="guest-form" class="flow-card">
+            <div class="flow-step-heading"><h3>Choose a table</h3></div>
+            <label for="venue">Restaurant</label>
+            <select id="venue" name="venue">
+              <option value="juniper">Juniper &amp; Rye</option>
+              <option value="casa">Casa Verde</option>
+              <option value="tide">Terra &amp; Tide</option>
+            </select>
+            <label for="slot">Time and offer</label>
+            <select id="slot" name="slot">
+              <option value="quiet">Wednesday · 5:30 PM · 20% off</option>
+              <option value="shoulder">Thursday · 6:30 PM · 10% off</option>
+              <option value="busy">Saturday · 7:30 PM · regular price</option>
+            </select>
+            <div class="table-detail" id="table-detail" aria-live="polite"></div>
+
+            <div class="flow-step-heading course-heading"><h3>Choose your prix fixe</h3></div>
+            <p class="course-hint">Choose the number of courses first. Each set menu has one fixed price.</p>
+            <div class="course-count-picker" role="radiogroup" aria-label="Number of courses">
+              <label class="course-count-option" for="count-two"><input id="count-two" type="radio" name="course-count" value="2" checked /><span><strong>2 courses</strong><small>Starter + main</small></span></label>
+              <label class="course-count-option" for="count-three"><input id="count-three" type="radio" name="course-count" value="3" /><span><strong>3 courses</strong><small>Starter + main + dessert</small></span></label>
+            </div>
+            <div class="flow-step-heading course-heading"><h3>Choose each course</h3></div>
+            <p class="course-hint dietary-hint">Dietary tags and listed allergens appear with each dish. Confirm allergy details and preparation with the restaurant.</p>
+            <div class="course-list" id="course-list"></div>
+            <div class="price-breakdown">
+              <div><span>Prix fixe regular price</span><strong id="meal-regular">$0.00</strong></div>
+              <div><span>Discount rate</span><strong id="meal-discount-rate">20%</strong></div>
+              <div class="saved-row"><span>You save</span><strong id="meal-savings">$0.00</strong></div>
+              <div><span>Estimated tax · 10%</span><strong id="meal-tax">$0.00</strong></div>
+            </div>
+            <div class="meal-total"><span>Prepaid total</span><strong id="meal-total">$0.00</strong></div>
+            <button class="button button-dark flow-submit" type="submit">Review this meal <span>↗</span></button>
+            <p class="form-message" id="guest-message" aria-live="polite"></p>
+          </form>
+
+          <aside class="order-card">
+            <p class="eyebrow">Your table</p>
+            <div class="order-name" id="order-venue">Juniper &amp; Rye</div>
+            <p class="order-theme" id="order-theme">A table for curious eaters</p>
+            <div class="order-rule"></div>
+            <div class="order-row"><span>Time</span><strong id="order-time">Wednesday · 5:30 PM</strong></div>
+            <div class="order-row"><span>Discount rate</span><strong class="discount-label" id="order-discount">20%</strong></div>
+            <div class="order-rule"></div>
+            <div class="order-row"><span>Menu</span><strong id="order-courses">2-course prix fixe</strong></div>
+            <div class="order-row"><span>Regular price</span><strong id="order-regular">$0.00</strong></div>
+            <div class="order-row savings-order-row"><span>You save</span><strong id="order-savings">$0.00</strong></div>
+            <div class="order-row"><span>Estimated tax · 10%</span><strong id="order-tax">$0.00</strong></div>
+            <div class="order-rule"></div>
+            <div class="order-row total-order-row"><span>Prepaid total</span><strong id="order-total">$0.00</strong></div>
+            <section class="loyalty-preview" aria-label="Sample ClinkTable rewards">
+              <div class="loyalty-topline"><span class="eyebrow">YOUR CLINK STATUS</span><span class="loyalty-badge">NEW SEAT</span></div>
+              <div class="loyalty-balance"><strong>240</strong><span>points</span></div>
+              <div class="loyalty-progress-copy"><span>Next badge</span><strong>Regular · 300 pts</strong></div>
+              <div class="loyalty-meter" role="progressbar" aria-label="Progress toward Regular badge" aria-valuemin="0" aria-valuemax="300" aria-valuenow="240"><span></span></div>
+              <div class="loyalty-progress-foot"><span>60 points to go</span><span class="loyalty-earn">＋100 after dinner</span></div>
+              <div class="loyalty-tiers" aria-label="Example badge tiers"><span class="is-earned"><i>✦</i>New Seat</span><span class="is-next"><i>✦</i>Regular</span><span><i>✦</i>Table Legend</span></div>
+            </section>
+            <p class="order-foot">Tax uses an illustrative 10% rate on the discounted menu price. Actual tax depends on restaurant location. Checkout is not connected.</p>
+            <p class="loyalty-disclaimer">Sample rewards · points and badge rules are illustrative.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="flow-panel" id="restaurant-flow" role="tabpanel" aria-labelledby="restaurant-tab" hidden>
+        <div class="flow-panel-heading"><div><p class="eyebrow">Restaurant partner flow</p><h2>Fill the hours that need it.</h2></div><p>See when your room is historically quiet, then let AI manage an offer within your limits or keep full control yourself.</p></div>
+        <div class="restaurant-layout">
+          <form id="restaurant-form" class="flow-card">
+            <div class="flow-step-heading"><h3>Set up your restaurant</h3></div>
+            <label for="restaurant-name">Restaurant name</label>
+            <input id="restaurant-name" name="restaurantName" type="text" placeholder="Your restaurant" required />
+            <label for="restaurant-email">Partner email</label>
+            <input id="restaurant-email" name="restaurantEmail" type="email" placeholder="you@restaurant.com" required />
+
+            <div class="flow-step-heading course-heading"><h3>Find the quiet windows</h3></div>
+            <p class="course-hint">Average empty seats by day and service · illustrative 12-week history</p>
+            <div class="heatmap-wrap">
+              <div class="heatmap-legend"><span>Seats empty</span><span><i class="heat-key heat-low"></i> Busy</span><span><i class="heat-key heat-mid"></i> Moderate</span><span><i class="heat-key heat-peak"></i> Quiet</span></div>
+              <div class="heatmap-scroll"><div class="heatmap" id="occupancy-heatmap"></div></div>
+            </div>
+            <div class="selected-window" id="window-guidance" aria-live="polite">AI autopilot picks upcoming windows automatically. Turn it off to choose a time yourself.</div>
+
+            <div class="flow-step-heading course-heading"><h3>Choose how much to automate</h3></div>
+            <label class="automation-toggle" for="ai-autopilot">
+              <input id="ai-autopilot" type="checkbox" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-copy"><strong>AI autopilot</strong><small>Use historical emptiness to choose upcoming slots, set discounts, and release seats within my limits.</small></span>
+              <span class="mode-state" id="mode-state">ON</span>
+            </label>
+            <div id="autopilot-settings">
+            <div id="ai-controls" class="field-pair mode-controls">
+              <div><label for="discount-cap">Maximum discount</label><select id="discount-cap"><option value="10">Up to 10%</option><option value="15">Up to 15%</option><option value="20" selected>Up to 20%</option><option value="25">Up to 25%</option><option value="30">Up to 30%</option></select></div>
+              <div><label for="offer-seats">Maximum seats to release</label><select id="offer-seats"><option>2 seats</option><option>4 seats</option><option selected>6 seats</option><option>8 seats</option><option>10 seats</option><option>12 seats</option></select></div>
+            </div>
+            <details id="slot-exclusion-settings" class="slot-exclusion-settings">
+              <summary>Block recurring time slots</summary>
+              <p>Autopilot will never offer a blocked window.</p>
+              <div class="slot-exclusion-list" id="slot-exclusion-list"></div>
+            </details>
+            </div>
+            <div id="manual-controls" class="field-pair mode-controls" hidden>
+              <div><label for="manual-discount">Discount to post</label><select id="manual-discount"><option value="0">No discount</option><option value="10">10% off</option><option value="15">15% off</option><option value="20" selected>20% off</option><option value="25">25% off</option><option value="30">30% off</option></select></div>
+              <div><label for="manual-seats">Seats to release</label><select id="manual-seats"><option value="0">No seats</option><option value="2">2 seats</option><option value="4">4 seats</option><option value="6" selected>6 seats</option><option value="8">8 seats</option><option value="10">10 seats</option><option value="12">12 seats</option></select></div>
+            </div>
+            <label for="course-pref">Menu you’d like to feature</label>
+            <select id="course-pref"><option value="two-course">Two-course set menu</option><option value="three-course">Three-course set menu</option><option value="main-only">Main course only</option></select>
+            <button class="button button-dark flow-submit" type="submit">Preview my offer <span>↗</span></button>
+            <p class="form-message" id="restaurant-message" aria-live="polite"></p>
+          </form>
+
+          <aside class="recommendation-card" aria-live="polite">
+            <p class="eyebrow" id="recommendation-eyebrow">Autopilot schedule · preview</p>
+            <span class="recommendation-badge" id="recommendation-badge">AI AUTOPILOT · PREVIEW</span>
+            <h3 id="recommendation-name">Your restaurant</h3>
+            <div class="autopilot-schedule" id="autopilot-schedule">
+              <p class="schedule-label">AI-picked slots for the coming week</p>
+              <p class="auto-menu">Menu: <strong id="auto-menu">Two-course set menu</strong></p>
+              <ul id="auto-schedule-list"></ul>
+            </div>
+            <div class="manual-preview" id="manual-preview" hidden>
+              <p class="recommendation-time" id="recommendation-time">Wednesday · Early dinner · 5:30 PM</p>
+              <div class="recommendation-price"><strong id="recommendation-discount">20% off</strong><span id="recommendation-menu">Two-course set menu</span></div>
+              <div class="recommendation-meter"><span id="fill-meter" style="width:55%"></span></div>
+              <div class="meter-caption"><span>Historical seats empty</span><strong id="empty-label">72%</strong></div>
+              <p class="seat-target" id="seat-target">You would release 6 seats during this window.</p>
+              <div class="recommendation-note" id="recommendation-note">Full control is on. Choose a window in the heat map.</div>
+            </div>
+            <button class="button button-dark flow-submit" id="post-offer" type="button">Save automation settings <span>↗</span></button>
+            <p class="recommendation-foot">Illustrative preview only. Live automation requires restaurant approval and reservation/POS history.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="flow-panel" id="creator-flow" role="tabpanel" aria-labelledby="creator-tab" hidden>
+        <div class="flow-panel-heading"><div><p class="eyebrow">Creator market · model</p><h2>Good meals. Trusted voices.</h2></div><p>Restaurants fund a clear campaign. Local creators earn a better meal deal and Clink Credits for sharing the experience honestly.</p></div>
+        <div class="creator-market-layout">
+          <article class="creator-campaign-card">
+            <div class="creator-card-top"><span class="creator-kicker">SAMPLE CAMPAIGN · SEATTLE</span><span class="creator-open">4 seats open</span></div>
+            <p class="creator-slot">Wednesday · 5:30 PM · quieter service</p>
+            <h3>Juniper &amp; Rye</h3>
+            <p class="creator-theme">A table for curious eaters</p>
+            <div class="creator-offer-grid"><div><strong>30% off</strong><span>your set menu</span></div><div><strong>+20 C</strong><span>after your post</span></div></div>
+            <div class="creator-fit"><span class="creator-kicker">GOOD FIT FOR</span><p>Local food voices · Seattle audience · thoughtful dining stories</p><small>We look at local fit, engagement, and content quality—not follower count alone.</small></div>
+            <p class="creator-cap-note">Restaurant sets a fixed campaign budget and seat limit up front.</p>
+          </article>
+
+          <article class="creator-brief-card">
+            <div class="creator-profile"><div class="creator-avatar" aria-hidden="true">MC</div><div><p class="creator-kicker">CREATOR VIEW · SAMPLE</p><h3>Mina Chen</h3><span>8.2k local food followers</span></div></div>
+            <div class="creator-brief-rule"></div>
+            <p class="creator-kicker">THE BRIEF</p>
+            <ul class="creator-brief-list"><li>Enjoy the prix fixe dinner</li><li>Share one Reel or photo carousel within 7 days</li><li>Disclose that your meal was discounted</li></ul>
+            <div class="creator-integrity"><span class="integrity-mark">✦</span><p><strong>Your opinion stays yours.</strong><br />The reward is for the agreed post, never for a positive review.</p></div>
+            <button class="button button-dark flow-submit" type="button" disabled>Apply to this table <span>↗</span></button>
+          </article>
+        </div>
+        <div class="creator-model-steps" aria-label="How the creator campaign works">
+          <div><span aria-hidden="true">✦</span><strong>Restaurant sets a cap</strong><p>Choose a quiet slot, seat count, and offer.</p></div>
+          <div><span aria-hidden="true">✦</span><strong>Creators apply</strong><p>Match on local audience and style.</p></div>
+          <div><span aria-hidden="true">✦</span><strong>Dine and share</strong><p>Publish the briefed content with disclosure.</p></div>
+          <div><span aria-hidden="true">✦</span><strong>Credits land</strong><p>Clink Credits arrive after the post is verified.</p></div>
+        </div>
+        <p class="creator-footnote">Guests still earn regular ClinkTable points after completed meals. Sample campaign, creator, offer, and credit amounts only; no applications, posts, or credits are connected.</p>
+      </section>
+
+      <p class="flow-disclaimer">All restaurants, menus, prices, and recommendations shown here are illustrative. No bookings, payments, or offers are being sent.</p>
+    </main>
+    <script src="flows.js"></script>
+  </body>
+</html>

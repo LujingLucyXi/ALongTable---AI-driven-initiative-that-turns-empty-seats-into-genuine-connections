@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="ClinkTable line and dots logo in blue, lime, and white">
+  <rect x="40" y="96" width="240" height="10" rx="5" fill="#F4F6F9"/>
+  <circle cx="78" cy="62" r="11" fill="#1558C9"/>
+  <circle cx="133" cy="62" r="11" fill="#D4FF24"/>
+  <circle cx="188" cy="62" r="11" fill="#F4F6F9"/>
+  <circle cx="243" cy="62" r="11" fill="#1558C9"/>
+  <circle cx="78" cy="140" r="11" fill="#D4FF24"/>
+  <circle cx="133" cy="140" r="11" fill="#F4F6F9"/>
+  <circle cx="188" cy="140" r="11" fill="#1558C9"/>
+  <circle cx="243" cy="140" r="11" fill="#D4FF24"/>
+</svg>
