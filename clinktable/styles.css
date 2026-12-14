@@ -239,3 +239,18 @@ body{background:var(--paper);color:var(--ink)}
 
 @keyframes seat-fill{0%,5%{fill:transparent;stroke:rgba(163,173,189,.58)}13%,100%{fill:var(--seat-color);stroke:var(--seat-color)}}
 @keyframes seat-fill-reduced{0%,5%{fill:transparent;stroke:rgba(163,173,189,.58)}18%,100%{fill:var(--seat-color);stroke:var(--seat-color)}}
+
+
+/* Chair ribbon experiment: one continuous loop around a bare table silhouette. */
+.hero-visual.chair-grid-demo{aspect-ratio:auto;width:min(100%,460px);height:auto;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.chair-ribbon{position:relative;width:100%;aspect-ratio:1.18/1;margin:0 auto;display:block}
+.chair-ribbon .long-table{position:absolute;left:24%;top:25%;width:52%;height:50%;z-index:0;border:0;border-radius:34px;background:#0d1118;box-shadow:none;display:block}
+.chair-ribbon .long-table:before{display:none}
+.chair-grid-demo .chair-seat.ribbon-seat{position:absolute;left:var(--x);top:var(--y);z-index:1;display:block;width:clamp(30px,9.5%,44px);max-width:none;opacity:1;transform:translate(-50%,-50%);animation:none;will-change:auto}
+.chair-grid-demo .ribbon-seat svg{display:block;width:100%;height:auto;transform:rotate(var(--rotation))}
+.chair-grid-demo .ribbon-seat:nth-of-type(3n+1){--seat-color:#D4FF24}.chair-grid-demo .ribbon-seat:nth-of-type(3n+2){--seat-color:#1558C9}.chair-grid-demo .ribbon-seat:nth-of-type(3n){--seat-color:#F4F6F9}
+.chair-grid-demo .ribbon-seat svg path{fill:transparent;stroke:rgba(163,173,189,.62);stroke-width:1.5;stroke-linejoin:round;animation:seat-fill 8s linear infinite;animation-delay:calc(var(--i)*.22s)}
+.hero-visual.chair-grid-demo .visual-caption{color:#a3adbd;background:transparent;border:0;border-radius:0;padding:8px 0 0;letter-spacing:1.7px}
+@media(max-width:850px){.hero-visual.chair-grid-demo{width:min(100%,420px)}}
+@media(max-width:620px){.hero-visual.chair-grid-demo{width:min(100%,360px);padding:0;gap:5px}.chair-ribbon{aspect-ratio:1.18/1}.chair-ribbon .long-table{border-radius:26px}.hero-visual.chair-grid-demo .visual-caption{padding-top:5px}}
+@media(prefers-reduced-motion:reduce){.chair-grid-demo .ribbon-seat svg path{animation-name:seat-fill-reduced;animation-duration:10s}}
