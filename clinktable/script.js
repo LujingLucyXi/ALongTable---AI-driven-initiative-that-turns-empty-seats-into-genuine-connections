@@ -28,6 +28,21 @@ const message = document.querySelector('.form-message');
 const roleField = form?.elements.role;
 const pilotAreaField = document.querySelector('#pilot-area-field');
 const pilotAreaSelect = form?.elements.pilot_area;
+const signupFields = document.querySelector('#signup-fields');
+
+fetch('/api/waitlist', { headers: { Accept: 'application/json' } })
+  .then(async (response) => {
+    if (!response.ok) throw new Error('Waitlist status unavailable.');
+    return response.json();
+  })
+  .then(({ acceptingSignups }) => {
+    if (!acceptingSignups) return;
+    signupFields.disabled = false;
+    message.textContent = 'Join the list for updates on ClinkTable’s Seattle pilot.';
+  })
+  .catch(() => {
+    message.textContent = 'Signups aren’t open yet. We’ll open the list once it can securely save your details.';
+  });
 
 function updatePilotAreaField() {
   if (!roleField || !pilotAreaField || !pilotAreaSelect) return;
@@ -42,6 +57,7 @@ updatePilotAreaField();
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (signupFields.disabled) return;
   if (!form.reportValidity()) return;
   const submit = form.querySelector('button[type="submit"]');
   const payload = Object.fromEntries(new FormData(form).entries());
@@ -61,9 +77,7 @@ form.addEventListener('submit', (event) => {
       form.reset();
     })
     .catch((error) => {
-      message.textContent = location.protocol === 'file:'
-        ? 'The waitlist works on the published site; local preview submissions are not sent.'
-        : error.message;
+      message.textContent = error.message;
     })
     .finally(() => { submit.disabled = false; });
 });

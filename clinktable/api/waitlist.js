@@ -14,8 +14,15 @@ function reply(res, status, message) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  const appOrigin = process.env.APP_ORIGIN;
+  const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/$/, '');
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const acceptingSignups = Boolean(appOrigin && supabaseUrl && serviceRoleKey);
+  if (req.method === 'GET') {
+    return res.status(200).json({ acceptingSignups });
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return reply(res, 405, 'Use POST to join the waitlist.');
   }
 
@@ -26,8 +33,8 @@ module.exports = async function handler(req, res) {
   if (origin) {
     try {
       const originHost = new URL(origin).host.toLowerCase();
-      const expectedHost = process.env.APP_ORIGIN
-        ? new URL(process.env.APP_ORIGIN).host.toLowerCase()
+      const expectedHost = appOrigin
+        ? new URL(appOrigin).host.toLowerCase()
         : String(req.headers.host || '').toLowerCase();
       if (!expectedHost || originHost !== expectedHost) return reply(res, 403, 'Request origin is not allowed.');
     } catch {
@@ -57,11 +64,9 @@ module.exports = async function handler(req, res) {
   if (pilotArea && !ALLOWED_PILOT_AREAS.has(pilotArea)) return reply(res, 400, 'Choose a listed Seattle-area option.');
   if (!consent) return reply(res, 400, 'Please agree to receive launch updates before joining.');
 
-  const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/$/, '');
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!acceptingSignups) {
     recordSignup('not_configured');
-    return reply(res, 503, 'The waitlist is being set up. Please try again later.');
+    return reply(res, 503, 'Signups are not open yet. Your email was not saved. Please check back later.');
   }
 
   const databaseStartedAt = performance.now();

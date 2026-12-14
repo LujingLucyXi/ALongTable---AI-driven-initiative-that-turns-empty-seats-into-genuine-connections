@@ -108,6 +108,7 @@
       <section class="join" id="join">
         <div class="join-copy"><p class="eyebrow">Early access</p><h2>Get in<br /><em>the mix.</em></h2><p class="join-note">Help us choose where to host our first Seattle tables. This is interest only, not a reservation.</p></div>
         <form class="signup-card" id="signup-form">
+          <fieldset id="signup-fields" disabled>
           <label for="email">Your email</label>
           <div class="input-row"><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /><button type="submit" aria-label="Join the waitlist">↗</button></div>
           <label for="role">I’m here to</label>
@@ -118,7 +119,8 @@
           </div>
           <label class="consent-row"><input type="checkbox" id="consent" name="consent" required /><span>I agree to receive ClinkTable launch updates. <a href="privacy.html">Privacy</a></span></label>
           <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-          <p class="form-message" aria-live="polite"></p>
+          </fieldset>
+          <p class="form-message" aria-live="polite">Signups aren’t open yet. We’ll open the list once it can securely save your details.</p>
         </form>
       </section>
     </main>
