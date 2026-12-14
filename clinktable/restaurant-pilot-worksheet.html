@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030407" />
+    <meta name="description" content="A discussion worksheet for a small, restaurant-approved ClinkTable pilot." />
+    <title>Restaurant pilot worksheet · ClinkTable</title>
+    <link rel="icon" href="assets/clinktable-mark.svg" type="image/svg+xml" />
+    <style>
+      :root{color-scheme:dark;--bg:#030407;--panel:#0d1118;--ink:#f4f6f9;--muted:#a3adbd;--line:#252b36;--lime:#d4ff24;--blue:#1558c9;font-family:Arial,Helvetica,sans-serif}
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}.header{min-height:70px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}.brand img{width:34px;height:27px;object-fit:contain}.back{color:var(--muted);font-size:12px;text-decoration:none}.back:hover{color:var(--lime)}main{width:min(1120px,100%);margin:0 auto;padding:clamp(34px,6vw,70px) clamp(18px,5vw,58px) 64px}.eyebrow{margin:0 0 12px;color:var(--lime);font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-2.6px;margin:0;max-width:850px}.intro{color:var(--muted);max-width:760px;font-size:14px;line-height:1.7;margin:18px 0 30px}.notice{border-left:3px solid var(--blue);background:var(--panel);padding:13px 16px;color:#c2cad5;font-size:12px;line-height:1.65;margin:0 0 30px}.notice strong{color:var(--ink)}.columns{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:clamp(28px,5vw,64px);align-items:start}.section-title{font-size:16px;font-weight:700;margin:0 0 15px}.group{padding:0 0 17px;margin:0 0 18px;border-bottom:1px solid var(--line)}.group-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);font-weight:700;margin:0 0 12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}.field label{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin:0 0 6px}.field input{width:100%;min-height:42px;border:1px solid #303846;border-radius:6px;background:#090c11;color:var(--ink);padding:9px 11px;font-size:15px;font-variant-numeric:tabular-nums}.field input:focus{outline:2px solid var(--blue);outline-offset:1px}.field small{display:block;color:#828d9e;font-size:10px;margin-top:4px}.results{position:sticky;top:18px}.results-list{display:grid;gap:0;border-top:1px solid var(--line)}.result{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}.result span{color:var(--muted);font-size:12px}.result output{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.result.major{padding:17px 0}.result.major span{color:var(--ink);font-weight:700}.result.major output{font-size:22px}.result.positive output{color:var(--lime)}.result.negative output{color:#ff9a8e}.result.pending output{font-size:12px;color:var(--muted);font-weight:500}.plain{color:var(--muted);font-size:11px;line-height:1.65;margin:16px 0 0}.discussion{margin-top:38px;padding:21px 23px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.discussion h2{font-size:16px;margin:0 0 12px}.discussion ul{margin:0;padding-left:19px;color:var(--muted);font-size:12px;line-height:1.8}.footer{margin-top:40px;padding-top:15px;border-top:1px solid var(--line);color:#7e8999;font-size:10px;line-height:1.7}.footer a{color:var(--lime);text-underline-offset:3px}.actions{display:flex;gap:10px;justify-content:flex-end;margin:-4px 0 25px}.button{appearance:none;border:1px solid #394354;background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:11px;font-weight:700;cursor:pointer}.button:hover{border-color:var(--lime);color:var(--lime)}
+      @media(max-width:760px){.columns{grid-template-columns:1fr}.results{position:static}.results-list{max-width:620px}}@media(max-width:430px){.fields{grid-template-columns:1fr}.header{min-height:62px}.brand{font-size:13px}.brand img{width:28px}.actions{justify-content:flex-start}}
+      @media print{ :root{color-scheme:light;--bg:#fff;--panel:#f5f6f8;--ink:#14171b;--muted:#505967;--line:#d7dce3;--lime:#315e00;--blue:#1558c9}body{background:#fff;color:#14171b;font-size:11pt}.header{padding:0 0 10px;min-height:0}.header .back,.actions{display:none}main{width:auto;padding:22px 0}.intro,.plain,.discussion ul,.footer{color:#3d4652}.columns{grid-template-columns:1fr 0.9fr;gap:28px}.results{position:static}.notice,.discussion{break-inside:avoid}.field input{background:#fff;color:#111;border-color:#aeb6c2}.result span,.field label{color:#4b5563}.result output{color:#111}.result.positive output{color:#315e00}.result.negative output{color:#a51d11}.group{break-inside:avoid}.discussion{background:#f5f6f8}.footer{margin-top:24px}}
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="index.html"><img src="assets/alongtable-logo.svg" alt="" /> <span>ClinkTable</span></a>
+      <a class="back" href="venues.html">Restaurant partners ↗</a>
+    </header>
+    <main>
+      <p class="eyebrow">Bellevue / Eastside · pilot conversation</p>
+      <h1>Would a hosted table work for your restaurant?</h1>
+      <p class="intro">A short working sheet for exploring one small, restaurant-approved table. Your team chooses the service, menu, seats, and any offer. Start with a regular service; a discount or private room is not required.</p>
+      <p class="notice"><strong>Use your assumptions.</strong> This is a conversation aid, not a promise of new customers or revenue. Count only covers you believe would be incremental, and separate meal sales from contribution after food, labor, offers, and any ClinkTable fee.</p>
+      <div class="actions"><button class="button" type="button" onclick="window.print()">Print / Save as PDF</button></div>
+      <div class="columns">
+        <form id="inputs" autocomplete="off">
+          <h2 class="section-title">A possible service</h2>
+          <section class="group" aria-labelledby="covers-title">
+            <h3 id="covers-title" class="group-title">Guest assumptions</h3>
+            <div class="fields">
+              <div class="field"><label for="covers">Incremental guest covers</label><input id="covers" type="number" min="0" step="1" placeholder="Your estimate" inputmode="numeric" /><small>Only guests you believe would not otherwise book that service; count the host meal separately if applicable.</small></div>
+              <div class="field"><label for="spend">Average pre-tax spend per guest</label><input id="spend" type="number" min="0" step="0.01" placeholder="Use your estimate" inputmode="decimal" /></div>
+              <div class="field"><label for="margin">Estimated contribution margin after food / beverage cost</label><input id="margin" type="number" min="0" max="100" step="1" placeholder="%" inputmode="decimal" /><small>Use your own estimate; leave blank if unknown.</small></div>
+              <div class="field"><label for="extraLabor">Extra labor or prep cost for this service</label><input id="extraLabor" type="number" min="0" step="0.01" placeholder="Use your estimate" inputmode="decimal" /></div>
+            </div>
+          </section>
+          <section class="group" aria-labelledby="offer-title">
+            <h3 id="offer-title" class="group-title">Optional costs</h3>
+            <div class="fields">
+              <div class="field"><label for="offer">Restaurant-funded offer per guest</label><input id="offer" type="number" min="0" step="0.01" value="0" inputmode="decimal" /><small>Enter $0 if there is no discount or comp.</small></div>
+              <div class="field"><label for="other">Other incremental restaurant costs</label><input id="other" type="number" min="0" step="0.01" value="0" inputmode="decimal" /><small>For example, room fee or extra setup.</small></div>
+              <div class="field"><label for="venueReturn">Minimum contribution you would want to keep</label><input id="venueReturn" type="number" min="0" step="0.01" placeholder="Optional" inputmode="decimal" /><small>Optional. Use your own repeat threshold; you do not need to share confidential figures.</small></div>
+              <div class="field"><label for="flatFee">Possible ClinkTable fee for the event</label><input id="flatFee" type="number" min="0" step="0.01" value="0" inputmode="decimal" /><small>Enter $0 to explore a no-fee learning event.</small></div>
+              <div class="field"><label for="coverFee">Possible ClinkTable fee per attended guest</label><input id="coverFee" type="number" min="0" step="0.01" value="0" inputmode="decimal" /></div>
+            </div>
+          </section>
+        </form>
+        <section class="results" aria-labelledby="results-title" aria-live="polite">
+          <h2 id="results-title" class="section-title">Illustrative restaurant outcome</h2>
+          <div class="results-list">
+            <div class="result"><span>Estimated meal sales</span><output id="sales">Add spend estimate</output></div>
+            <div class="result"><span>Estimated contribution before added costs</span><output id="grossContribution">Add margin estimate</output></div>
+            <div class="result"><span>Offers, extra labor &amp; other costs</span><output id="venueCosts">Complete assumptions</output></div>
+            <div class="result"><span>Venue contribution before ClinkTable fee</span><output id="beforeFee">Complete assumptions</output></div>
+            <div class="result" id="headroomRow"><span>Fee headroom after your minimum return</span><output id="feeHeadroom">Enter minimum return</output></div>
+            <div class="result"><span>ClinkTable fee</span><output id="clinkFee">—</output></div>
+            <div class="result major" id="netRow"><span>Venue contribution after ClinkTable fee</span><output id="net">Complete assumptions</output></div>
+            <div class="result"><span>Break-even incremental covers</span><output id="breakEven">Complete assumptions</output></div>
+          </div>
+          <p id="status" class="plain" role="status">Enter average spend, margin, and added labor to estimate the scenario. All fields stay in this browser and are not saved or sent.</p>
+          <p class="plain"><strong>Not a forecast:</strong> these figures do not prove incrementality. “Contribution before ClinkTable fee” is the venue’s theoretical zero-profit ceiling for any fee, not a recommended fee. Keep enough contribution for the restaurant to consider the event worthwhile. Compare the group with what would likely have happened without it, and replace every estimate with the restaurant’s own actuals.</p>
+        </section>
+      </div>
+      <section class="discussion" aria-labelledby="discussion-title">
+        <h2 id="discussion-title">Before deciding, agree on</h2>
+        <ul>
+          <li>Which service needs more guests, and whether the table uses ordinary service or a separate event setup</li>
+          <li>Total party size, including the ClinkTable host; menu, dietary details, reservation deadline, and arrival window</li>
+          <li>Who collects meal payment, how checks are handled, and who pays for any host meal or offer</li>
+          <li>What counts as an incremental cover, how attendance will be confirmed, and what result would make a repeat worthwhile</li>
+          <li>Any ClinkTable fee, cancellation terms, guest-facing language, and permission for photos or reviews</li>
+        </ul>
+      </section>
+      <footer class="footer">A planning worksheet for discussion only. ClinkTable will not publish a restaurant, menu, price, or offer without the restaurant’s approval. <a href="venues.html">Restaurant partner overview</a> · <a href="pilot-brief.html">Pilot discussion sheet</a>.</footer>
+    </main>
+    <script>
+      (() => {
+        const ids=['covers','spend','margin','extraLabor','offer','other','venueReturn','flatFee','coverFee'];
+        const fields=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+        const out=id=>document.getElementById(id);
+        const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
+        const value=id=>{const raw=fields[id].value.trim();return raw===''?null:Number(raw)};
+        const update=()=>{
+          const covers=value('covers')??0, spend=value('spend'), margin=value('margin'), labor=value('extraLabor');
+          const offer=value('offer')??0, other=value('other')??0, venueReturn=value('venueReturn'), flat=value('flatFee')??0, perCover=value('coverFee')??0;
+          const sales=spend===null?null:covers*spend;
+          const contribution=sales===null||margin===null?null:sales*margin/100;
+          const clinkFee=flat+covers*perCover;
+          out('sales').textContent=sales===null?'Add spend estimate':money(sales);
+          out('grossContribution').textContent=contribution===null?'Add margin estimate':money(contribution);
+          out('clinkFee').textContent=money(clinkFee);
+          const complete=contribution!==null&&labor!==null;
+          const venueCosts=complete?covers*offer+labor+other:null;
+          const beforeFee=complete?contribution-venueCosts:null;
+          const net=complete?beforeFee-clinkFee:null;
+          out('venueCosts').textContent=complete?money(venueCosts):'Complete assumptions';
+          out('beforeFee').textContent=complete?money(beforeFee):'Complete assumptions';
+          const headroom=complete&&venueReturn!==null?beforeFee-venueReturn:null;
+          out('feeHeadroom').textContent=headroom===null?(complete?'Enter minimum return':'Complete assumptions'):money(headroom);
+          out('headroomRow').classList.toggle('positive',headroom!==null&&headroom>0);
+          out('headroomRow').classList.toggle('negative',headroom!==null&&headroom<0);
+          out('net').textContent=complete?money(net):'Complete assumptions';
+          out('netRow').classList.toggle('positive',complete&&net>0);
+          out('netRow').classList.toggle('negative',complete&&net<0);
+          const perCoverContribution=spend!==null&&margin!==null?spend*margin/100-offer-perCover:null;
+          const fixed= (labor??0)+other+flat;
+          const be=perCoverContribution!==null&&perCoverContribution>0?Math.ceil(fixed/perCoverContribution):null;
+          out('breakEven').textContent=be===null?(perCoverContribution!==null?'Not reached at these inputs':'Complete assumptions'):String(be)+' covers';
+          out('status').textContent=complete?'Use this as a what-if discussion. The restaurant’s actuals and judgment determine whether these covers are incremental.':'Enter average spend, margin, and added labor to estimate the scenario. All fields stay in this browser and are not saved or sent.';
+        };
+        document.getElementById('inputs').addEventListener('input',update);
+        update();
+      })();
+    </script>
+  </body>
+</html>
