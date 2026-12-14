@@ -260,3 +260,10 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:620px){.chair-ribbon{aspect-ratio:1.5/1}.chair-ribbon .long-table{left:19%;top:30%;width:62%;height:40%;border-radius:26px}}
 
 .chair-grid-demo .ribbon-seat svg path{animation-delay:calc(1.2s + var(--i)*.24s)}
+
+/* Round table ribbon: even chair spacing and a soft, continuous fill loop. */
+.chair-ribbon{aspect-ratio:1/1}
+.chair-ribbon .long-table{left:22%;top:22%;width:56%;height:56%;border-radius:50%;background:#0d1118}
+.chair-grid-demo .ribbon-seat svg path{animation:ribbon-seat-fill 10.8s cubic-bezier(.45,0,.2,1) infinite both;animation-delay:calc(1.2s + var(--i)*.18s)}
+@keyframes ribbon-seat-fill{0%,8%{fill:transparent;stroke:rgba(163,173,189,.62)}12%{fill:var(--seat-color);stroke:var(--seat-color)}72%{fill:var(--seat-color);stroke:var(--seat-color)}82%,100%{fill:transparent;stroke:rgba(163,173,189,.62)}}
+@media(prefers-reduced-motion:reduce){.chair-grid-demo .ribbon-seat svg path{animation:none;fill:transparent;stroke:rgba(163,173,189,.62)}}
